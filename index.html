@@ -69,7 +69,8 @@ header .btn{padding:11px 24px;font-size:15px;white-space:nowrap;flex:none}
 .services a.card.svc:hover{background:linear-gradient(160deg,#fff,var(--mist))}
 .svc:hover::before{opacity:.28;transform:scale(1.05)}
 .svc svg{width:64px;height:64px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
-.svc:hover svg,.svc:focus-visible svg{animation:iconoGiro .9s cubic-bezier(.34,1.4,.5,1) both}
+.svc .ico{width:64px;height:64px;object-fit:contain;transition:transform .3s ease}
+.svc:hover svg,.svc:focus-visible svg,.svc:hover .ico,.svc:focus-visible .ico{animation:iconoGiro .9s cubic-bezier(.34,1.4,.5,1) both}
 @keyframes iconoGiro{0%{transform:perspective(300px) rotateY(0) translateY(0) scale(1)}55%{transform:perspective(300px) rotateY(360deg) translateY(-8px) scale(1.12)}100%{transform:perspective(300px) rotateY(360deg) translateY(-3px) scale(1.06)}}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px}
 .feat:nth-of-type(even) .ph{order:2}
@@ -176,7 +177,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 <div class="hero">
   <div class="wrap">
     <div>
-      <p style="color:var(--accent-dark); font-weight:600;"> Obstetra, especialista en salud sexual y reproductiva · Guayaquil</p>
+      <p style="color:var(--accent-dark); font-weight:600;">Especialista en Ginecología · Guayaquil</p>
       <h1>Cuida tu salud con confianza</h1>
       <p class="lead">Atención personalizada y tecnología avanzada para que tengas resultados claros en poco tiempo.</p>
       <a class="btn" data-form href="#contacto">Agenda tu cita por WhatsApp</a>
@@ -207,7 +208,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
     <div class="grid g3">
       <!-- Para poner foto de fondo a una tarjeta: style="--img:url('IMG/NombreFoto.jpeg')" -->
       <a class="card svc" data-wa="general" href="#" style="--img:url('IMG/Doctora5.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 22c0-4 18-4 18 0l-2 15c-1 4-3 6-5 8v8h-4v-8c-2-2-4-4-5-8z"/><path d="M23 24c-5-4-10-6-14-3-2 2-1 5 2 5"/><path d="M41 24c5-4 10-6 14-3 2 2 1 5-2 5"/><ellipse cx="13" cy="31" rx="4" ry="3"/><ellipse cx="51" cy="31" rx="4" ry="3"/><path d="M28 26l4 6 4-6"/></svg><span>Ginecología General</span></a>
-      <a class="card svc" data-wa="obstetricia" href="#" style="--img:url('IMG/Doctora6.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="10" r="5"/><path d="M26 17c-4 8-4 19-1 29l-1 12"/><path d="M31 17c3 3 3 8 1 11 9 3 11 14 3 18-3 1-6 1-10 0"/><path d="M33 46l1 12"/><path d="M30 21c3 5 4 10 1 15"/></svg><span>Obstetricia y Embarazo</span></a>
+      <a class="card svc" data-wa="obstetricia" href="#" style="--img:url('IMG/Doctora6.jpeg')"><img class="ico" src="IMG/icono-obstetricia.png" alt="" width="64" height="64"><span>Obstetricia y Embarazo</span></a>
       <a class="card svc" data-wa="ecografia" href="#" style="--img:url('IMG/Doctora8.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="11" width="46" height="33" rx="5"/><path d="M32 44v8M24 53h16"/><path d="M21 37l11-18 11 18"/><path d="M21 37q11 6 22 0"/><circle cx="32" cy="31" r="3"/></svg><span>Ecografía Ginecológica</span></a>
       <a class="card svc" data-wa="colposcopia" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="15"/><path d="M38 38l14 14"/><path d="M27 21c3 0 4 3 4 6s-2 6-4 6-4-3-4-6 1-6 4-6z"/><path d="M27 33v4"/></svg><span>Colposcopia</span></a>
       <a class="card svc" data-wa="chequeo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="12" width="34" height="44" rx="5"/><rect x="24" y="8" width="16" height="8" rx="2"/><path d="M20 36h6l3-8 4 14 3-8h8"/></svg><span>Chequeo Preventivo</span></a>
