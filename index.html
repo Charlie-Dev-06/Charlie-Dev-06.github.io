@@ -177,7 +177,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 <div class="hero">
   <div class="wrap">
     <div>
-      <p style="color:var(--accent-dark); font-weight:600;">Especialista en Ginecología · Guayaquil</p>
+      <p style="color:var(--accent-dark); font-weight:600;">Obstetra, especialista en salud sexual y reproductiva · Guayaquil</p>
       <h1>Cuida tu salud con confianza</h1>
       <p class="lead">Atención personalizada y tecnología avanzada para que tengas resultados claros en poco tiempo.</p>
       <a class="btn" data-form href="#contacto">Agenda tu cita por WhatsApp</a>
@@ -420,7 +420,7 @@ const CAMPOS = [
   { n: "nombre",    t: "Nombre",    ph: "Ingrese su nombre",                ac: "given-name" },
   { n: "apellidos", t: "Apellidos", ph: "Ingrese sus apellidos",             ac: "family-name" },
   { n: "correo",    t: "Correo",    ph: "Ej: nombre@gmail.com",              ac: "email", tipo: "email", opc: true },
-  { n: "telefono",  t: "Teléfono",  ph: "Ingrese su número de teléfono",      ac: "tel",   tipo: "tel" },
+  { n: "telefono",  t: "Teléfono",  ph: "Ingrese su número de teléfono",      ac: "tel",   tipo: "tel", opc: true },
   { n: "asunto",    t: "Asunto",    ph: "¿Sobre qué quieres consultarnos?",   ac: "off" }
 ];
 const campoHTML = c => `<label><span>${c.t} ${c.opc ? '<span class="opc">(opcional)</span>' : '<span class="req">*</span>'}</span><input name="${c.n}" type="${c.tipo || "text"}" placeholder="${c.ph}" autocomplete="${c.ac}"${c.opc ? " data-opc" : ""}><small class="err" aria-live="polite"></small></label>`;
@@ -468,9 +468,9 @@ document.querySelectorAll("form.frm").forEach(f => {
     if (!validar(f)) return;
     const d = n => f.elements[n].value.trim();
     const lineas = [
-      "Hola, Dra. Angélica. Soy " + d("nombre") + " " + d("apellidos") + " y quisiera agendar una cita.",
-      "Teléfono: " + d("telefono")
+      "Hola, Dra. Angélica. Soy " + d("nombre") + " " + d("apellidos") + " y quisiera agendar una cita."
     ];
+    if (d("telefono")) lineas.push("Teléfono: " + d("telefono"));
     if (d("correo")) lineas.push("Correo: " + d("correo"));
     lineas.push("Asunto: " + d("asunto"));
     window.open(url(lineas.join("\n")), "_blank", "noopener");
