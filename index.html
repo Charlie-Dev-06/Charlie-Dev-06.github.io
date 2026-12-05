@@ -369,22 +369,31 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 // GENERA EL FAVICON CIRCULAR EN LA PESTAÑA AUTOMÁTICAMENTE
 // Usa el mismo archivo que cargó el logo del header (png, jpg o jpeg)
 const favImg = document.getElementById("logo-img");
+// ZOOM_FAVICON: 1 = logo completo; más alto = se acerca al centro del logo
+// para que el dibujo se vea más grande en la pestaña (recorta los bordes).
+const ZOOM_FAVICON = 1.35;
 function hacerFavicon() {
+  const T = 128; // tamaño alto para que se vea nítido
   const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = T;
+  canvas.height = T;
   const ctx = canvas.getContext("2d");
   ctx.beginPath();
-  ctx.arc(32, 32, 32, 0, Math.PI * 2);
+  ctx.arc(T / 2, T / 2, T / 2, 0, Math.PI * 2);
   ctx.closePath();
   ctx.clip();
-  // Encaja el logo sin deformarlo, centrado sobre fondo blanco
   ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, 64, 64);
-  const esc = Math.min(64 / favImg.naturalWidth, 64 / favImg.naturalHeight);
+  ctx.fillRect(0, 0, T, T);
+  // Llena el círculo con el logo (sin deformarlo) y lo acerca al centro
+  const esc = Math.max(T / favImg.naturalWidth, T / favImg.naturalHeight) * ZOOM_FAVICON;
   const w = favImg.naturalWidth * esc, h = favImg.naturalHeight * esc;
-  ctx.drawImage(favImg, (64 - w) / 2, (64 - h) / 2, w, h);
-  document.getElementById("favicon").href = canvas.toDataURL("image/png");
+  ctx.drawImage(favImg, (T - w) / 2, (T - h) / 2, w, h);
+  const url = canvas.toDataURL("image/png");
+  // Quita cualquier ícono anterior y pone el nuevo (evita que el navegador se quede con el viejo)
+  document.querySelectorAll('link[rel~="icon"]').forEach(l => l.remove());
+  const fav = document.createElement("link");
+  fav.id = "favicon"; fav.rel = "icon"; fav.type = "image/png"; fav.href = url;
+  document.head.appendChild(fav);
   document.querySelector('link[rel="apple-touch-icon"]').href = favImg.currentSrc || favImg.src;
 }
 if (favImg.complete && favImg.naturalWidth) hacerFavicon();
