@@ -7,8 +7,8 @@
 <meta name="description" content="Agenda tu cita con la Dra. Angelica Granda, especialista en Ginecología en Guayaquil. Atención personalizada y tecnología avanzada.">
 
 <!-- FAVICON (Pestaña del navegador) -->
-<link id="favicon" rel="icon" href="IMG/Logo.png" type="image/png">
-<link rel="apple-touch-icon" href="IMG/Logo.png">
+<link id="favicon" rel="icon" href="IMG/logonuevo-dra.png" type="image/png">
+<link rel="apple-touch-icon" href="IMG/logonuevo-dra.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -42,9 +42,9 @@ h2{font-size:clamp(28px,4vw,38px);margin-bottom:12px}
 
 /* HEADER Y LOGO */
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:96px;max-width:1200px;padding:0 16px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:118px;max-width:1200px;padding:0 16px}
 .logo-brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
-.logo-brand img{height:85px;width:auto;object-fit:contain;display:block}
+.logo-brand img{height:106px;width:auto;max-width:280px;object-fit:contain;object-position:left center;display:block;flex:none}
 .logo-brand strong{font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--ink);white-space:nowrap;line-height:1}
 header .btn{padding:11px 24px;font-size:15px;white-space:nowrap;flex:none}
 
@@ -154,9 +154,9 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 .cerrar:hover{background:var(--line);transform:rotate(90deg)}
 @keyframes aparece{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
 
-@media(max-width:800px){.hero .wrap,.feat,.about,.contact,.g3{grid-template-columns:1fr}.about-ph{height:400px}.feat:nth-of-type(even) .ph{order:0}.arch{max-width:300px;margin:0 auto}.vid{max-width:300px;margin:0 auto;width:100%}section{padding:52px 0}header .wrap{height:76px;padding:0 12px;gap:10px}.logo-brand{gap:8px}.logo-brand img{height:52px}.logo-brand strong{font-size:15px;white-space:normal;line-height:1.15}header .btn{padding:10px 16px;font-size:14px}}
+@media(max-width:800px){.hero .wrap,.feat,.about,.contact,.g3{grid-template-columns:1fr}.about-ph{height:400px}.feat:nth-of-type(even) .ph{order:0}.arch{max-width:300px;margin:0 auto}.vid{max-width:300px;margin:0 auto;width:100%}section{padding:52px 0}header .wrap{height:92px;padding:0 12px;gap:10px}.logo-brand{gap:8px}.logo-brand img{height:76px;max-width:160px}.logo-brand strong{font-size:15px;white-space:normal;line-height:1.15}header .btn{padding:10px 16px;font-size:14px}}
 @media(max-width:560px){.fila,.stats,.cred{grid-template-columns:1fr}.ubi-info{padding:18px}.ubi-info .btn{width:100%;text-align:center}}
-@media(max-width:380px){.logo-brand img{height:44px}.logo-brand strong{font-size:13px}header .btn{padding:9px 12px;font-size:13px}}
+@media(max-width:380px){.logo-brand img{height:62px;max-width:120px}.logo-brand strong{font-size:13px}header .btn{padding:9px 12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -165,7 +165,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 <header>
   <div class="wrap">
     <a href="#" class="logo-brand">
-      <img src="IMG/Logo.png" alt="Dra. Angélica Granda R. - Ginecología y Obstetricia">
+      <img id="logo-img" src="IMG/logonuevo-dra.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='IMG/logonuevo-dra.jpg'}else if(this.dataset.f==1){this.dataset.f=2;this.src='IMG/logonuevo-dra.jpeg'}" alt="Dra. Angélica Granda R. - Ginecología y Obstetricia">
       <strong>Obst. Angelica Granda</strong>
     </a>
     <a class="btn" data-form href="#contacto">Agenda tu cita</a>
@@ -367,9 +367,9 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 
 <script>
 // GENERA EL FAVICON CIRCULAR EN LA PESTAÑA AUTOMÁTICAMENTE
-const favImg = new Image();
-favImg.src = "IMG/Logo.png";
-favImg.onload = function() {
+// Usa el mismo archivo que cargó el logo del header (png, jpg o jpeg)
+const favImg = document.getElementById("logo-img");
+function hacerFavicon() {
   const canvas = document.createElement("canvas");
   canvas.width = 64;
   canvas.height = 64;
@@ -378,9 +378,17 @@ favImg.onload = function() {
   ctx.arc(32, 32, 32, 0, Math.PI * 2);
   ctx.closePath();
   ctx.clip();
-  ctx.drawImage(favImg, 0, 0, 64, 64);
+  // Encaja el logo sin deformarlo, centrado sobre fondo blanco
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, 64, 64);
+  const esc = Math.min(64 / favImg.naturalWidth, 64 / favImg.naturalHeight);
+  const w = favImg.naturalWidth * esc, h = favImg.naturalHeight * esc;
+  ctx.drawImage(favImg, (64 - w) / 2, (64 - h) / 2, w, h);
   document.getElementById("favicon").href = canvas.toDataURL("image/png");
-};
+  document.querySelector('link[rel="apple-touch-icon"]').href = favImg.currentSrc || favImg.src;
+}
+if (favImg.complete && favImg.naturalWidth) hacerFavicon();
+else favImg.addEventListener("load", hacerFavicon);
 
 // NÚMERO PARA ECUADOR
 const TELEFONO = "593969682168";
