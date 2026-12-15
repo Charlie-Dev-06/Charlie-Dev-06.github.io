@@ -172,9 +172,8 @@ input{width:100%;font-weight:400}
 input.malo{border-color:var(--wa)}
 form .btn{justify-self:center;margin-top:6px}
 footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15px}
-.float{position:fixed;right:18px;bottom:18px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:var(--teal);padding:15px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5);z-index:6;animation:pulso 2.6s infinite;transition:transform .2s ease}
-.float svg{width:100%;height:100%;display:block}
-.float:hover{background:var(--accent)}
+.float{position:fixed;right:18px;bottom:18px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:#fff;padding:4px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5);z-index:6;animation:pulso 2.6s infinite;transition:transform .2s ease}
+.float img{width:100%;height:100%;object-fit:contain;display:block}
 .float:hover{transform:scale(1.08)}
 .float:active{transform:scale(.95)}
 @keyframes pulso{0%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5)}70%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 16px rgba(124,30,98,0)}100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,0)}}
@@ -501,7 +500,7 @@ header .wrap{height:auto;min-height:118px;gap:18px}
   <div class="wrap">Dra. Angélica Granda R. · Todos los derechos reservados</div>
 </footer>
 
-<a class="float" data-wa href="#" aria-label="Chatear por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.6A12.4 12.4 0 0 0 5.3 22.3L3.6 28.4l6.3-1.6A12.4 12.4 0 1 0 16 3.6z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path fill="#fff" d="M12.2 9.6c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.4 6.8 6 3.4 1.3 4 1.1 4.8 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.2-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7z"/></svg></a>
+<a class="float" data-wa href="#" aria-label="Chatear por WhatsApp"><img src="IMG/WhatsApp.png" alt="" onerror="var e=['jpg','jpeg','webp'],i=+this.dataset.i||0;if(i<e.length){this.dataset.i=i+1;this.src='IMG/WhatsApp.'+e[i]}"></a>
 
 <!-- CARTA FLOTANTE DEL MENÚ (Misión y Visión / En mantenimiento) -->
 <div id="info" role="dialog" aria-modal="true" aria-labelledby="info-titulo">
@@ -620,13 +619,15 @@ document.querySelectorAll(".flip").forEach(c => {
 });
 
 // VIDEOS
-// Portada: muestra el segundo indicado en data-portada y al dar play empieza desde el inicio
+// Portada: muestra el segundo indicado en data-portada y al dar play empieza desde el inicio.
+// Se pone el segundo en el enlace del video (#t=) para que también funcione en iPhone/Safari.
 document.querySelectorAll("video[data-portada]").forEach(v => {
   const seg = parseFloat(v.dataset.portada) || 0;
+  v.querySelectorAll("source").forEach(s => { s.src = s.getAttribute("src").replace(/#t=[\d.]+$/, "") + "#t=" + seg; });
+  v.load();
   let empezo = false;
-  const ponerPortada = () => { if (!empezo) v.currentTime = seg; };
-  if (v.readyState >= 1) ponerPortada(); else v.addEventListener("loadedmetadata", ponerPortada, { once: true });
-  v.addEventListener("play", () => { if (!empezo) { empezo = true; v.currentTime = 0; } }, { once: true });
+  v.addEventListener("loadedmetadata", () => { if (!empezo && Math.abs(v.currentTime - seg) > 0.2) v.currentTime = seg; });
+  v.addEventListener("play", () => { if (!empezo) { empezo = true; v.currentTime = 0; } });
 });
 const videos = [...document.querySelectorAll(".vid video")];
 videos.forEach(v => {
