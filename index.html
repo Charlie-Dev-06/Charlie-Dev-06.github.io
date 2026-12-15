@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obst. Angelica Granda | Especialista en Ginecología </title>
+<title>Obst. Angelica Granda Ramírez | Especialista en Ginecología </title>
 <meta name="description" content="Agenda tu cita con la Dra. Angelica Granda, especialista en Ginecología en Guayaquil. Atención personalizada y tecnología avanzada.">
 
 <!-- FAVICON (Pestaña del navegador) -->
@@ -72,6 +72,31 @@ header .btn{padding:11px 24px;font-size:15px;white-space:nowrap;flex:none}
 .svc .ico{width:64px;height:64px;object-fit:contain;transition:transform .3s ease}
 .svc:hover svg,.svc:focus-visible svg,.svc:hover .ico,.svc:focus-visible .ico{animation:iconoGiro .9s cubic-bezier(.34,1.4,.5,1) both}
 @keyframes iconoGiro{0%{transform:perspective(300px) rotateY(0) translateY(0) scale(1)}55%{transform:perspective(300px) rotateY(360deg) translateY(-8px) scale(1.12)}100%{transform:perspective(300px) rotateY(360deg) translateY(-3px) scale(1.06)}}
+/* BENEFICIOS (recuadro con 3 tarjetas e íconos) */
+.benef{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);background:#fff;box-shadow:0 10px 30px rgba(14,17,52,.05)}
+.benef h2{margin-bottom:28px}
+.benef-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.benef-item{background:var(--lila);border-radius:20px;padding:26px 24px 28px;transition:transform .25s ease,box-shadow .25s ease}
+.benef-item:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(124,30,98,.14)}
+.benef-item svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px;transition:transform .3s ease}
+.benef-item:hover svg{animation:iconoGiro .9s cubic-bezier(.34,1.4,.5,1) both}
+.benef-item h3{font-size:23px;margin-bottom:10px;hyphens:none;overflow-wrap:normal}
+.benef-item p{color:var(--accent-dark);font-size:16px;line-height:1.55}
+/* TARJETAS QUE SE DAN VUELTA (servicios) */
+.flip{perspective:1400px}
+.flip-in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.2,.2,1)}
+.flip.girada .flip-in{transform:rotateY(180deg)}
+.flip .frente,.flip .dorso{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip.girada .frente,.flip:not(.girada) .dorso{pointer-events:none}
+.svc .ver{font:600 13px Figtree,sans-serif;letter-spacing:.3px;color:var(--accent-dark);opacity:.75;margin-top:-6px;transition:opacity .2s ease}
+.svc:hover .ver{opacity:1}
+.dorso{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:240px;padding:28px 24px;border:0;background:linear-gradient(160deg,var(--teal),#5E1449);color:#fff;box-shadow:0 12px 26px rgba(124,30,98,.3)}
+.dorso h3{color:#fff;font-size:21px;margin:0}
+.dorso p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.92)}
+.dorso .btn{background:#fff;color:var(--teal);padding:11px 24px;font-size:15px;margin-top:4px}
+.dorso .btn:hover{background:var(--mist);color:var(--teal);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.volver{background:none;border:0;color:#fff;opacity:.8;font:600 14px Figtree,sans-serif;cursor:pointer;padding:4px 8px;transition:opacity .2s ease}
+.volver:hover{opacity:1;text-decoration:underline}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px}
 .feat:nth-of-type(even) .ph{order:2}
 
@@ -103,6 +128,14 @@ header .btn{padding:11px 24px;font-size:15px;white-space:nowrap;flex:none}
 blockquote{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--line)}
 blockquote footer{margin-top:12px;font-weight:600;color:var(--teal)}
 
+/* REDES SOCIALES */
+.redes{text-align:center;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+.redes h3{font-size:24px;margin-bottom:18px}
+.redes-iconos{display:flex;justify-content:center;gap:28px}
+.red{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--teal)}
+.red svg{width:64px;height:64px;padding:16px;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(124,30,98,.25);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.red:hover svg{background:var(--accent);transform:translateY(-4px) scale(1.08);box-shadow:0 10px 22px rgba(124,30,98,.35)}
+.red:active svg{transform:scale(.95)}
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .areas span{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
@@ -139,7 +172,8 @@ input{width:100%;font-weight:400}
 input.malo{border-color:var(--wa)}
 form .btn{justify-self:center;margin-top:6px}
 footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15px}
-.float{position:fixed;right:18px;bottom:18px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5);z-index:6;animation:pulso 2.6s infinite;transition:transform .2s ease}
+.float{position:fixed;right:18px;bottom:18px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:#fff;padding:4px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5);z-index:6;animation:pulso 2.6s infinite;transition:transform .2s ease}
+.float img{width:100%;height:100%;object-fit:contain;display:block}
 .float:hover{transform:scale(1.08)}
 .float:active{transform:scale(.95)}
 @keyframes pulso{0%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5)}70%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 16px rgba(124,30,98,0)}100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,0)}}
@@ -155,7 +189,8 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 @keyframes aparece{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
 
 @media(max-width:800px){.hero .wrap,.feat,.about,.contact,.g3{grid-template-columns:1fr}.about-ph{height:400px}.feat:nth-of-type(even) .ph{order:0}.arch{max-width:300px;margin:0 auto}.vid{max-width:300px;margin:0 auto;width:100%}section{padding:52px 0}header .wrap{height:92px;padding:0 12px;gap:10px}.logo-brand{gap:8px}.logo-brand img{height:76px;max-width:160px}.logo-brand strong{font-size:15px;white-space:normal;line-height:1.15}header .btn{padding:10px 16px;font-size:14px}}
-@media(max-width:560px){.fila,.stats,.cred{grid-template-columns:1fr}.ubi-info{padding:18px}.ubi-info .btn{width:100%;text-align:center}}
+@media(max-width:860px){.benef-grid{grid-template-columns:1fr}.benef-item{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}.benef-item svg{grid-row:span 2;margin:2px 0 0}.benef-item h3{font-size:21px;margin-bottom:6px}}
+@media(max-width:560px){.float{width:66px;height:66px;right:14px;bottom:14px}.fila,.stats,.cred{grid-template-columns:1fr}.ubi-info{padding:18px}.ubi-info .btn{width:100%;text-align:center}}
 @media(max-width:380px){.logo-brand img{height:62px;max-width:120px}.logo-brand strong{font-size:13px}header .btn{padding:9px 12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -166,7 +201,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
   <div class="wrap">
     <a href="#" class="logo-brand">
       <img id="logo-img" src="IMG/logonuevo-dra.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='IMG/logonuevo-dra.jpg'}else if(this.dataset.f==1){this.dataset.f=2;this.src='IMG/logonuevo-dra.jpeg'}" alt="Dra. Angélica Granda R. - Ginecología y Obstetricia">
-      <strong>Obst. Angelica Granda</strong>
+      <strong>Obst. Angelica Granda Ramírez</strong>
     </a>
     <a class="btn" data-form href="#contacto">Agenda tu cita</a>
   </div>
@@ -178,8 +213,8 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
   <div class="wrap">
     <div>
       <p style="color:var(--accent-dark); font-weight:600;">Obstetra, especialista en salud sexual y reproductiva · Guayaquil</p>
-      <h1>Cuida tu salud con confianza</h1>
-      <p class="lead">Atención personalizada y tecnología avanzada para que tengas resultados claros en poco tiempo.</p>
+      <h1>Un cuidado pensado para cada etapa de tu vida</h1>
+      <p class="lead">Atención obstétrica personalizada con apoyo diagnóstico actualizado, trato humano con orientación cercana y clara.</p>
       <a class="btn" data-form href="#contacto">Agenda tu cita por WhatsApp</a>
     </div>
     <div class="arch">
@@ -192,11 +227,25 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 <!-- BENEFICIOS -->
 <section>
   <div class="wrap">
-    <h2>Atención pensada para ti</h2>
-    <div class="grid g3">
-      <div class="card"><h3>Personalizada y avanzada</h3><p>Usamos tecnología actual de diagnóstico y tratamiento, adaptada a lo que necesitas.</p></div>
-      <div class="card"><h3>Prevención y control</h3><p>Programas de seguimiento para actuar a tiempo y reducir riesgos.</p></div>
-      <div class="card"><h3>Sin alterar tu rutina</h3><p>Tratamientos seguros que te permiten volver pronto a tus actividades.</p></div>
+    <div class="benef">
+      <h2>Una consulta pensada para acompañarte de verdad</h2>
+      <div class="benef-grid">
+        <div class="benef-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6C19.5 15.9 12 20.5 12 20.5z"/><path d="M8.5 11.5h2l1-2 2 4 1-2h1.5"/></svg>
+          <h3>Trato cercano y humano</h3>
+          <p>Te escuchamos sin prisa y resolvemos tus dudas con claridad, respeto y calidez.</p>
+        </div>
+        <div class="benef-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.6 12.1l2.4 2.4 4.4-4.6"/></svg>
+          <h3>Prevención a tiempo</h3>
+          <p>Controles periódicos para detectar cualquier cambio a tiempo y cuidar tu salud íntima.</p>
+        </div>
+        <div class="benef-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M12 16.5v3.5M8 20h8"/><path d="M8 13.5a4 4 0 0 1 8 0"/><circle cx="12" cy="11.2" r="1.3"/></svg>
+          <h3>Diagnóstico preciso</h3>
+          <p>Ecografía y colposcopia con equipos actuales para resultados claros y confiables.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -204,15 +253,46 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 <!-- SERVICIOS -->
 <section class="services alt">
   <div class="wrap">
-    <h2>Servicios</h2>
+    <h2>¿En qué podemos acompañarte hoy?</h2>
+    <p class="lead" style="max-width:none">Cada servicio está pensado para acompañarte con profesionalismo, tecnología y calidez, en cada etapa de tu vida.</p>
     <div class="grid g3">
       <!-- Para poner foto de fondo a una tarjeta: style="--img:url('IMG/NombreFoto.jpeg')" -->
-      <a class="card svc" data-wa="general" href="#" style="--img:url('IMG/Doctora5.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 22c0-4 18-4 18 0l-2 15c-1 4-3 6-5 8v8h-4v-8c-2-2-4-4-5-8z"/><path d="M23 24c-5-4-10-6-14-3-2 2-1 5 2 5"/><path d="M41 24c5-4 10-6 14-3 2 2 1 5-2 5"/><ellipse cx="13" cy="31" rx="4" ry="3"/><ellipse cx="51" cy="31" rx="4" ry="3"/><path d="M28 26l4 6 4-6"/></svg><span>Ginecología General</span></a>
-      <a class="card svc" data-wa="obstetricia" href="#" style="--img:url('IMG/Doctora6.jpeg')"><img class="ico" src="IMG/icono-obstetricia.png" alt="" width="64" height="64"><span>Obstetricia y Embarazo</span></a>
-      <a class="card svc" data-wa="ecografia" href="#" style="--img:url('IMG/Doctora8.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="11" width="46" height="33" rx="5"/><path d="M32 44v8M24 53h16"/><path d="M21 37l11-18 11 18"/><path d="M21 37q11 6 22 0"/><circle cx="32" cy="31" r="3"/></svg><span>Ecografía Ginecológica</span></a>
-      <a class="card svc" data-wa="colposcopia" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="15"/><path d="M38 38l14 14"/><path d="M27 21c3 0 4 3 4 6s-2 6-4 6-4-3-4-6 1-6 4-6z"/><path d="M27 33v4"/></svg><span>Colposcopia</span></a>
-      <a class="card svc" data-wa="chequeo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="12" width="34" height="44" rx="5"/><rect x="24" y="8" width="16" height="8" rx="2"/><path d="M20 36h6l3-8 4 14 3-8h8"/></svg><span>Chequeo Preventivo</span></a>
-      <a class="card svc" data-wa="planificacion" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="14" width="46" height="40" rx="5"/><path d="M9 24h46M21 9v9M43 9v9"/><path d="M32 48c-7-5-10-9-7-13 2-2 5-1 7 2 2-3 5-4 7-2 3 4 0 8-7 13z"/></svg><span>Planificación Familiar</span></a>
+      <div class="flip">
+        <div class="flip-in">
+          <a class="card svc frente" href="#" role="button" aria-expanded="false" style="--img:url('IMG/Doctora5.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 22c0-4 18-4 18 0l-2 15c-1 4-3 6-5 8v8h-4v-8c-2-2-4-4-5-8z"/><path d="M23 24c-5-4-10-6-14-3-2 2-1 5 2 5"/><path d="M41 24c5-4 10-6 14-3 2 2 1 5-2 5"/><ellipse cx="13" cy="31" rx="4" ry="3"/><ellipse cx="51" cy="31" rx="4" ry="3"/><path d="M28 26l4 6 4-6"/></svg><span>Ginecología General</span><small class="ver">Ver más ↻</small></a>
+          <div class="card dorso"><h3>Ginecología General</h3><p>Consulta para cuidar tu salud íntima: revisión, orientación y tratamiento de molestias, infecciones o cambios en tu ciclo menstrual.</p><a class="btn" data-wa="general" href="#">Agendar cita</a><button class="volver" type="button">← Volver</button></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-in">
+          <a class="card svc frente" href="#" role="button" aria-expanded="false" style="--img:url('IMG/Doctora6.jpeg')"><img class="ico" src="IMG/icono-obstetricia.png" alt="" width="64" height="64"><span>Obstetricia y Embarazo</span><small class="ver">Ver más ↻</small></a>
+          <div class="card dorso"><h3>Obstetricia y Embarazo</h3><p>Te acompañamos durante todo tu embarazo con controles prenatales, seguimiento del bebé y preparación para el parto.</p><a class="btn" data-wa="obstetricia" href="#">Agendar cita</a><button class="volver" type="button">← Volver</button></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-in">
+          <a class="card svc frente" href="#" role="button" aria-expanded="false" style="--img:url('IMG/Doctora8.jpeg')"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="11" width="46" height="33" rx="5"/><path d="M32 44v8M24 53h16"/><path d="M21 37l11-18 11 18"/><path d="M21 37q11 6 22 0"/><circle cx="32" cy="31" r="3"/></svg><span>Ecografía Ginecológica</span><small class="ver">Ver más ↻</small></a>
+          <div class="card dorso"><h3>Ecografía Ginecológica</h3><p>Estudio por ultrasonido, rápido y sin dolor, para revisar útero y ovarios y detectar a tiempo quistes, miomas u otros cambios.</p><a class="btn" data-wa="ecografia" href="#">Agendar cita</a><button class="volver" type="button">← Volver</button></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-in">
+          <a class="card svc frente" href="#" role="button" aria-expanded="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="15"/><path d="M38 38l14 14"/><path d="M27 21c3 0 4 3 4 6s-2 6-4 6-4-3-4-6 1-6 4-6z"/><path d="M27 33v4"/></svg><span>Colposcopia</span><small class="ver">Ver más ↻</small></a>
+          <div class="card dorso"><h3>Colposcopia</h3><p>Examen del cuello uterino con un lente de aumento para identificar lesiones o cambios, como los causados por el VPH.</p><a class="btn" data-wa="colposcopia" href="#">Agendar cita</a><button class="volver" type="button">← Volver</button></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-in">
+          <a class="card svc frente" href="#" role="button" aria-expanded="false"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="15" y="12" width="34" height="44" rx="5"/><rect x="24" y="8" width="16" height="8" rx="2"/><path d="M20 36h6l3-8 4 14 3-8h8"/></svg><span>Chequeo Preventivo</span><small class="ver">Ver más ↻</small></a>
+          <div class="card dorso"><h3>Chequeo Preventivo</h3><p>Revisión completa con exámenes de rutina, como el Papanicolaou, para detectar a tiempo cualquier problema y mantenerte sana.</p><a class="btn" data-wa="chequeo" href="#">Agendar cita</a><button class="volver" type="button">← Volver</button></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-in">
+          <a class="card svc frente" href="#" role="button" aria-expanded="false"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="14" width="46" height="40" rx="5"/><path d="M9 24h46M21 9v9M43 9v9"/><path d="M32 48c-7-5-10-9-7-13 2-2 5-1 7 2 2-3 5-4 7-2 3 4 0 8-7 13z"/></svg><span>Planificación Familiar</span><small class="ver">Ver más ↻</small></a>
+          <div class="card dorso"><h3>Planificación Familiar</h3><p>Te orientamos para elegir el método anticonceptivo que mejor se adapta a ti, a tu cuerpo y a tus planes.</p><a class="btn" data-wa="planificacion" href="#">Agendar cita</a><button class="volver" type="button">← Volver</button></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -282,6 +362,13 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 
     </div>
     <p class="cta"><a class="btn" data-form href="#contacto">Agenda tu cita</a></p>
+    <div class="redes">
+      <h3>Nuestras redes sociales</h3>
+      <div class="redes-iconos">
+        <a class="red" href="https://www.instagram.com/obstetra.angelicagranda?avpt=cWw3NWR5cXZoNGRr" target="_blank" rel="noopener" aria-label="Instagram de la Obst. Angélica Granda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg><span>Instagram</span></a>
+        <a class="red" href="https://www.tiktok.com/@obstetra.angelicagranda?lang=es" target="_blank" rel="noopener" aria-label="TikTok de la Obst. Angélica Granda"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg><span>TikTok</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -324,7 +411,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
   <div class="wrap contact">
     <div>
       <h2>Te esperamos</h2>
-      <p class="lead">Consultorio Médico Dra. Angélica Granda<br>Guayaquil, Ecuador<br>Horario: Lunes a Viernes previa cita</p>
+      <p class="lead">Consultorio Médico Dra. Angélica Granda<br>Guayaquil, Ecuador<br>Horario: Lunes a Viernes previa cita<br>Emergencias 24 horas</p>
       <p style="margin-top:20px"><a class="btn" data-wa href="#">Escríbenos por WhatsApp</a></p>
     </div>
     <form class="frm" novalidate></form>
@@ -354,7 +441,7 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
   <div class="wrap">Dra. Angélica Granda R. · Todos los derechos reservados</div>
 </footer>
 
-<a class="float" data-wa href="#" aria-label="Chatear por WhatsApp">WhatsApp</a>
+<a class="float" data-wa href="#" aria-label="Chatear por WhatsApp"><img src="IMG/WhatsApp.png" alt="" onerror="var e=['jpg','jpeg','webp'],i=+this.dataset.i||0;if(i<e.length){this.dataset.i=i+1;this.src='IMG/WhatsApp.'+e[i]}"></a>
 
 <!-- VENTANA EMERGENTE -->
 <div id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
@@ -423,6 +510,23 @@ document.querySelectorAll("[data-wa]").forEach(a => {
   a.href = url(MENSAJES[a.dataset.wa] || MENSAJE);
   a.target = "_blank";
   a.rel = "noopener";
+});
+
+// TARJETAS DE SERVICIOS: se dan vuelta al hacer clic
+document.querySelectorAll(".flip").forEach(c => {
+  const frente = c.querySelector(".frente"), dorso = c.querySelector(".dorso");
+  c.girar = g => {
+    c.classList.toggle("girada", g);
+    frente.setAttribute("aria-expanded", g);
+    frente.inert = g; dorso.inert = !g;
+  };
+  c.girar(false);
+  frente.addEventListener("click", e => {
+    e.preventDefault();
+    document.querySelectorAll(".flip.girada").forEach(o => o.girar(false));
+    c.girar(true);
+  });
+  c.querySelector(".volver").addEventListener("click", () => { c.girar(false); frente.focus(); });
 });
 
 // VIDEOS
