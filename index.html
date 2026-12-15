@@ -172,8 +172,9 @@ input{width:100%;font-weight:400}
 input.malo{border-color:var(--wa)}
 form .btn{justify-self:center;margin-top:6px}
 footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15px}
-.float{position:fixed;right:18px;bottom:18px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:#fff;padding:4px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5);z-index:6;animation:pulso 2.6s infinite;transition:transform .2s ease}
-.float img{width:100%;height:100%;object-fit:contain;display:block}
+.float{position:fixed;right:18px;bottom:18px;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:var(--teal);padding:15px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5);z-index:6;animation:pulso 2.6s infinite;transition:transform .2s ease}
+.float svg{width:100%;height:100%;display:block}
+.float:hover{background:var(--accent)}
 .float:hover{transform:scale(1.08)}
 .float:active{transform:scale(.95)}
 @keyframes pulso{0%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,.5)}70%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 16px rgba(124,30,98,0)}100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 0 rgba(124,30,98,0)}}
@@ -192,6 +193,49 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 @media(max-width:860px){.benef-grid{grid-template-columns:1fr}.benef-item{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}.benef-item svg{grid-row:span 2;margin:2px 0 0}.benef-item h3{font-size:21px;margin-bottom:6px}}
 @media(max-width:560px){.float{width:66px;height:66px;right:14px;bottom:14px}.fila,.stats,.cred{grid-template-columns:1fr}.ubi-info{padding:18px}.ubi-info .btn{width:100%;text-align:center}}
 @media(max-width:380px){.logo-brand img{height:62px;max-width:120px}.logo-brand strong{font-size:13px}header .btn{padding:9px 12px;font-size:13px}}
+/* MENÚ DESPLEGABLE DEL HEADER */
+header .wrap{height:auto;min-height:118px;gap:18px}
+.menu{display:flex;align-items:center;gap:6px;margin-left:auto}
+.menu-item{position:relative}
+.menu-btn{display:flex;align-items:center;gap:6px;background:none;border:0;border-radius:10px;padding:11px 14px;font:600 16px Figtree,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.menu-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.menu-item:hover .menu-btn,.menu-item.abierto .menu-btn{background:var(--mist);color:var(--teal)}
+.menu-item:hover .menu-btn svg,.menu-item.abierto .menu-btn svg{transform:rotate(180deg)}
+.submenu{position:absolute;top:100%;left:0;min-width:250px;margin-top:8px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 34px rgba(14,17,52,.14);display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.submenu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.menu-item:hover .submenu,.menu-item.abierto .submenu{opacity:1;visibility:visible;transform:none}
+.submenu button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 12px;font:600 15px Figtree,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s ease,color .2s ease,padding .2s ease}
+.submenu button svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.submenu button:hover{background:var(--lila);color:var(--teal);padding-left:16px}
+
+/* CARTA FLOTANTE DEL MENÚ */
+#info{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(14,17,52,.5)}
+#info.abierto{display:flex;animation:fondoEntra .3s ease}
+#info.abierto .caja{animation:cartaEntra .55s cubic-bezier(.34,1.4,.5,1)}
+@keyframes fondoEntra{from{opacity:0}to{opacity:1}}
+@keyframes cartaEntra{0%{opacity:0;transform:perspective(900px) rotateX(-18deg) translateY(40px) scale(.9)}100%{opacity:1;transform:none}}
+.info-caja{max-width:640px}
+.info-panel{display:none}
+.info-panel.activo{display:block}
+.mv{display:grid;gap:14px}
+.mv-item{display:flex;gap:16px;align-items:flex-start;background:var(--lila);border-radius:16px;padding:20px 22px}
+.mv-ico{flex:none;width:48px;height:48px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.mv-ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mv-item h3{font-size:22px;margin-bottom:6px;color:var(--teal)}
+.info-caja .mv-item p{margin:0;color:var(--accent-dark);line-height:1.6}
+.mant{text-align:center}
+.mant h2{margin-bottom:8px}
+.info-caja .mant p{margin:0 auto 18px;max-width:36ch}
+.info-caja .mant .mant-sec{margin:0 0 6px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-size:13px}
+.mant-ico{display:inline-flex;width:84px;height:84px;border-radius:50%;background:var(--lila);align-items:center;justify-content:center;margin-bottom:14px}
+.mant-ico svg{width:44px;height:44px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:70% 30%;animation:martillo 1.2s ease-in-out infinite}
+@keyframes martillo{0%,100%{transform:rotate(0)}40%{transform:rotate(-28deg)}55%{transform:rotate(6deg)}70%{transform:rotate(0)}}
+.mant-barra{height:8px;max-width:260px;margin:0 auto 22px;border-radius:99px;background:var(--lila);overflow:hidden}
+.mant-barra span{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--accent));animation:progreso 1.6s ease-in-out infinite}
+@keyframes progreso{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+@media(max-width:1100px){header .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:0}.logo-brand{flex:1 1 0}.menu{order:3;width:100%;justify-content:center;margin:0;border-top:1px solid var(--line);padding:4px 0}}
+@media(max-width:800px){header .wrap{height:auto;min-height:92px;column-gap:10px}.menu-btn{font-size:14px;padding:9px 10px}.submenu{min-width:220px}.menu-item:last-child .submenu{left:auto;right:0}.mv-item{padding:16px}.caja{padding:32px 20px 24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -203,7 +247,22 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
       <img id="logo-img" src="IMG/logonuevo-dra.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='IMG/logonuevo-dra.jpg'}else if(this.dataset.f==1){this.dataset.f=2;this.src='IMG/logonuevo-dra.jpeg'}" alt="Dra. Angélica Granda R. - Ginecología y Obstetricia">
       <strong>Obst. Angelica Granda Ramírez</strong>
     </a>
-    <a class="btn" data-form href="#contacto">Agenda tu cita</a>
+    <nav class="menu" aria-label="Menú principal">
+      <div class="menu-item">
+        <button class="menu-btn" type="button" aria-expanded="false">¿Quiénes somos? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="submenu">
+          <button type="button" data-info="mision"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Misión y Visión</button>
+          <button type="button" data-info="Staff Médico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.3 0 3.8 1.5 4.2 4"/></svg>Staff Médico</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <button class="menu-btn" type="button" aria-expanded="false">Nuestros servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="submenu">
+          <button type="button" data-info="Paquetes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8L12 4l8.5 4v8L12 20l-8.5-4z"/><path d="M3.5 8L12 12l8.5-4M12 12v8"/></svg>Paquetes</button>
+          <button type="button" data-info="Ebooks y videos de asesoramiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg>Ebooks y videos de asesoramiento</button>
+        </div>
+      </div>
+    </nav>
   </div>
 </header>
 
@@ -332,7 +391,8 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
 
       <!-- IZQUIERDA -->
       <div class="vid ok">
-        <video controls playsinline preload="metadata" aria-label="Video de la Dra. Angélica Granda">
+        <!-- data-portada = segundo del video que se muestra como portada (al dar play empieza desde 0) -->
+        <video controls playsinline preload="metadata" data-portada="5" aria-label="Video de la Dra. Angélica Granda">
           <source src="VID/VideoIzquierda1.mp4#t=0.1" type="video/mp4">
           <source src="VID/VideoIzquierda1.mov#t=0.1">
           <source src="VID/VideoIzquierda1.webm#t=0.1" type="video/webm">
@@ -441,7 +501,37 @@ footer.site{background:var(--ink);color:var(--mist);padding:28px 0;font-size:15p
   <div class="wrap">Dra. Angélica Granda R. · Todos los derechos reservados</div>
 </footer>
 
-<a class="float" data-wa href="#" aria-label="Chatear por WhatsApp"><img src="IMG/WhatsApp.png" alt="" onerror="var e=['jpg','jpeg','webp'],i=+this.dataset.i||0;if(i<e.length){this.dataset.i=i+1;this.src='IMG/WhatsApp.'+e[i]}"></a>
+<a class="float" data-wa href="#" aria-label="Chatear por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.6A12.4 12.4 0 0 0 5.3 22.3L3.6 28.4l6.3-1.6A12.4 12.4 0 1 0 16 3.6z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path fill="#fff" d="M12.2 9.6c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.4 6.8 6 3.4 1.3 4 1.1 4.8 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.2-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7z"/></svg></a>
+
+<!-- CARTA FLOTANTE DEL MENÚ (Misión y Visión / En mantenimiento) -->
+<div id="info" role="dialog" aria-modal="true" aria-labelledby="info-titulo">
+  <div class="caja info-caja">
+    <button class="cerrar" type="button" aria-label="Cerrar" id="info-cerrar">×</button>
+
+    <div class="info-panel" data-panel="mision">
+      <h2 id="info-titulo">Misión y Visión</h2>
+      <div class="mv">
+        <div class="mv-item">
+          <span class="mv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <div><h3>Misión</h3><p>Brindar atención obstétrica y ginecológica integral, humana y personalizada, acompañando a cada mujer en todas las etapas de su vida con profesionalismo, tecnología actualizada y calidez.</p></div>
+        </div>
+        <div class="mv-item">
+          <span class="mv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <div><h3>Visión</h3><p>Ser un referente en Guayaquil en el cuidado de la salud femenina, reconocidos por la confianza de nuestras pacientes, la excelencia profesional y un trato cercano que haga sentir a cada mujer escuchada y segura.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel mant" data-panel="mant">
+      <span class="mant-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 12l-8.4 8.4a1.5 1.5 0 0 1-3-3L12 9"/><path d="M18 15l4-4"/><path d="M21.5 11.5l-1.9-1.9A2 2 0 0 1 19 8.2V7l-2.3-2.3a6 6 0 0 0-4.2-1.7L9 3l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6l1.9 1.9"/></svg></span>
+      <p class="mant-sec"></p>
+      <h2>En mantenimiento...</h2>
+      <p>Estamos preparando esta sección con mucho cariño. Muy pronto podrás verla.</p>
+      <div class="mant-barra"><span></span></div>
+      <button class="btn" type="button" id="info-ok">Entendido</button>
+    </div>
+  </div>
+</div>
 
 <!-- VENTANA EMERGENTE -->
 <div id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
@@ -483,7 +573,7 @@ function hacerFavicon() {
   document.head.appendChild(fav);
   document.querySelector('link[rel="apple-touch-icon"]').href = favImg.currentSrc || favImg.src;
 }
-if (favImg.complete && favImg.naturalWidth) hacerFavicon();
+if (favImg.complete && favImg.naturalWidth) { try { hacerFavicon(); } catch (e) {} }
 else favImg.addEventListener("load", hacerFavicon);
 
 // NÚMERO PARA ECUADOR
@@ -530,6 +620,14 @@ document.querySelectorAll(".flip").forEach(c => {
 });
 
 // VIDEOS
+// Portada: muestra el segundo indicado en data-portada y al dar play empieza desde el inicio
+document.querySelectorAll("video[data-portada]").forEach(v => {
+  const seg = parseFloat(v.dataset.portada) || 0;
+  let empezo = false;
+  const ponerPortada = () => { if (!empezo) v.currentTime = seg; };
+  if (v.readyState >= 1) ponerPortada(); else v.addEventListener("loadedmetadata", ponerPortada, { once: true });
+  v.addEventListener("play", () => { if (!empezo) { empezo = true; v.currentTime = 0; } }, { once: true });
+});
 const videos = [...document.querySelectorAll(".vid video")];
 videos.forEach(v => {
   v.addEventListener("loadedmetadata", () => { if (v.videoWidth > v.videoHeight) v.style.objectFit = "contain"; });
@@ -601,6 +699,33 @@ document.querySelectorAll("form.frm").forEach(f => {
   });
 });
 
+// MENÚ DESPLEGABLE Y CARTA FLOTANTE
+const info = document.getElementById("info");
+function abrirInfo(tipo) {
+  const esMision = tipo === "mision";
+  info.querySelectorAll(".info-panel").forEach(p => p.classList.toggle("activo", p.dataset.panel === (esMision ? "mision" : "mant")));
+  if (!esMision) info.querySelector(".mant-sec").textContent = tipo;
+  cerrarMenus();
+  info.classList.add("abierto");
+  document.getElementById("info-cerrar").focus();
+}
+function cerrarInfo() { info.classList.remove("abierto"); }
+function cerrarMenus() {
+  document.querySelectorAll(".menu-item.abierto").forEach(m => { m.classList.remove("abierto"); m.querySelector(".menu-btn").setAttribute("aria-expanded", "false"); });
+}
+document.querySelectorAll(".menu-btn").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation();
+  const item = b.parentElement, abrir = !item.classList.contains("abierto");
+  cerrarMenus();
+  item.classList.toggle("abierto", abrir);
+  b.setAttribute("aria-expanded", abrir);
+}));
+document.addEventListener("click", e => { if (!e.target.closest(".menu")) cerrarMenus(); });
+document.querySelectorAll("[data-info]").forEach(b => b.addEventListener("click", () => abrirInfo(b.dataset.info)));
+document.getElementById("info-cerrar").addEventListener("click", cerrarInfo);
+document.getElementById("info-ok").addEventListener("click", cerrarInfo);
+info.addEventListener("click", e => { if (e.target === info) cerrarInfo(); });
+
 // VENTANA EMERGENTE
 const SEGUNDOS = 10;
 const popup = document.getElementById("popup");
@@ -608,12 +733,12 @@ let yaSalio = false;
 function abrirPopup() { yaSalio = true; popup.classList.add("abierto"); }
 function cerrarPopup() { popup.classList.remove("abierto"); }
 
-setTimeout(() => { if (!yaSalio) abrirPopup(); }, SEGUNDOS * 1000);
+setTimeout(() => { if (!yaSalio && !info.classList.contains("abierto")) abrirPopup(); }, SEGUNDOS * 1000);
 
 document.querySelectorAll("[data-form]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); abrirPopup(); }));
 document.getElementById("cerrar").addEventListener("click", cerrarPopup);
 popup.addEventListener("click", e => { if (e.target === popup) cerrarPopup(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarPopup(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cerrarPopup(); cerrarInfo(); cerrarMenus(); } });
 </script>
 </body>
 </html>
